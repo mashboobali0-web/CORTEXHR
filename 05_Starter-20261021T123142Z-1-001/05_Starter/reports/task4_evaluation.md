@@ -46,3 +46,11 @@ automatically or based on a model score alone.
 
 - Calibration chart: `task4_calibration.png`
 - Metrics and risk-band counts: `03_evaluation_risk_bands.ipynb`
+
+### Data Limitation
+The attendance dataset covers April 2026 to September 2026,
+while validation labels cover April 2025 to September 2026.
+
+Only 42 of 150 validation employee-month records matched.
+The evaluation results are therefore unreliable and require
+further investigation.
