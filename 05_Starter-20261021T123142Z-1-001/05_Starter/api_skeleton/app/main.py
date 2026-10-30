@@ -4,6 +4,7 @@ import numpy as np
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
+from app.chatbot_service import chat
 
 app = FastAPI(title="CortexHR API", version="1.0.0")
 
@@ -53,6 +54,16 @@ class AnomalyOut(BaseModel):
     reason_text: str
     money_at_risk: float | None = None
     model_version: str
+
+class ChatbotIn(BaseModel):
+    message: str = Field(..., min_length=1, max_length=1000)
+
+
+class ChatbotOut(BaseModel):
+    intent: str | None
+    confidence: float
+    reply: str
+    fallback: bool
 
 
 @app.get("/v1/health")
@@ -134,3 +145,12 @@ def anomaly_payroll(row: PayrollIn):
         "money_at_risk": abs(float(net_difference)) if flagged else 0,
         "model_version": "payroll-anomaly-v1"
     }
+
+# CHATBOT API - TASK 9
+
+@app.post("/v1/chatbot/chat", response_model=ChatbotOut)
+def chatbot_endpoint(row: ChatbotIn):
+
+    result = chat(row.message)
+
+    return result
