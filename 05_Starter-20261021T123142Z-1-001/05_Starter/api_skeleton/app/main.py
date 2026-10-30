@@ -1,23 +1,136 @@
-"""CortexHR API skeleton. Every endpoint is a promise: replace the 501 with your real model call.
-Response shapes copy the sample_* sheets. Run:  uvicorn app.main:app --reload   then open /docs"""
+from pathlib import Path
+import joblib
+import numpy as np
+
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
-app = FastAPI(title="CortexHR API", version="0.1.0")
-class RiskOut(BaseModel):
-    employee_id: str; risk_score_12m: float = Field(ge=0, le=1); risk_band: str; top_reason_1: str; top_reason_2: str; top_reason_3: str; model_version: str
+
+app = FastAPI(title="CortexHR API", version="1.0.0")
+
+# Project directories
+BASE_DIR = Path(__file__).resolve().parents[2]
+MODELS_DIR = BASE_DIR / "models"
+
+# Load saved models
+attendance_path = MODELS_DIR / "attendance_pipeline.joblib"
+payroll_path = MODELS_DIR / "payroll_isolation_forest.joblib"
+
+attendance_data = joblib.load(attendance_path)
+payroll_data = joblib.load(payroll_path)
+
+attendance_model = attendance_data["pipeline"]
+attendance_features = attendance_data["feature_names"]
+
+payroll_model = payroll_data["model"]
+payroll_features = payroll_data["features"]
+payroll_medians = payroll_data["medians"]
+
+
+# Input schemas
 class AttendanceIn(BaseModel):
-    employee_id: str; scheduled_days: int; present_days: int; wfh_days: int = 0; late_arrivals: int = 0; avg_hours_worked: float; overtime_hours: float = 0
+    employee_id: str
+    scheduled_days: int
+    present_days: int
+    wfh_days: int = 0
+    paid_leave_days: int = 0
+    unpaid_absence_days: int = 0
+    late_arrivals: int = 0
+    attendance_rate: float = 0
+
+
+class PayrollIn(BaseModel):
+    employee_id: str
+    gross_pay: float = Field(ge=0)
+    total_deductions: float = Field(ge=0)
+    net_pay: float
+
+
 class AnomalyOut(BaseModel):
-    anomaly_score: float; flagged: bool; reason_code: str; reason_text: str; money_at_risk: float | None = None; model_version: str
-class ChatIn(BaseModel):
-    message: str; session_id: str; user_role: str = "EMPLOYEE"
-class ChatOut(BaseModel):
-    intent: str; reply: str; slots: dict = {}
+    employee_id: str
+    anomaly_score: float
+    flagged: bool
+    reason_code: str
+    reason_text: str
+    money_at_risk: float | None = None
+    model_version: str
+
+
 @app.get("/v1/health")
-def health(): return {"status": "ok", "service": "cortexhr"}
-@app.get("/v1/attrition/risk/{employee_id}", response_model=RiskOut)
-def attrition(employee_id: str): raise HTTPException(501, "CX-14: load your saved model and explain the score")
+def health():
+    return {"status": "ok", "service": "cortexhr"}
+
+
 @app.post("/v1/anomaly/attendance", response_model=AnomalyOut)
-def anomaly_attendance(row: AttendanceIn): raise HTTPException(501, "CX-08: call your attendance detector")
-@app.post("/v1/chat", response_model=ChatOut)
-def chat(msg: ChatIn): raise HTTPException(501, "CX-10: classify intent, fill slots, call the mock services")
+def anomaly_attendance(row: AttendanceIn):
+
+    data = row.model_dump()
+
+    values = [
+        data.get(feature, 0)
+        for feature in attendance_features
+    ]
+
+    prediction = attendance_model.predict([values])[0]
+    score = attendance_model.decision_function([values])[0]
+
+    flagged = prediction == -1
+
+    return {
+        "employee_id": row.employee_id,
+        "anomaly_score": float(score),
+        "flagged": bool(flagged),
+        "reason_code": "UNUSUAL_ATTENDANCE" if flagged else "NORMAL",
+        "reason_text": (
+            "Unusual attendance pattern detected."
+            if flagged else "No unusual attendance detected."
+        ),
+        "money_at_risk": None,
+        "model_version": "iforest-attendance-0.1"
+    }
+
+
+@app.post("/v1/anomaly/payroll", response_model=AnomalyOut)
+def anomaly_payroll(row: PayrollIn):
+
+    gross = row.gross_pay
+
+    deduction_ratio = (
+        row.total_deductions / gross if gross > 0 else 0
+    )
+
+    net_ratio = (
+        row.net_pay / gross if gross > 0 else 0
+    )
+
+    calculated_net = gross - row.total_deductions
+
+    net_difference = row.net_pay - calculated_net
+
+    data = {
+        "deduction_ratio": deduction_ratio,
+        "net_ratio": net_ratio,
+        "net_pay_difference": net_difference
+    }
+
+    values = [
+        data[feature]
+        for feature in payroll_features
+    ]
+
+    prediction = payroll_model.predict([values])[0]
+    score = payroll_model.decision_function([values])[0]
+
+    flagged = prediction == -1
+
+    return {
+        "employee_id": row.employee_id,
+        "anomaly_score": float(score),
+        "flagged": bool(flagged),
+        "reason_code": "PAYROLL_ANOMALY" if flagged else "NORMAL",
+        "reason_text": (
+            "Unusual payroll values detected."
+            if flagged else "No unusual payroll values detected."
+        ),
+        "money_at_risk": abs(float(net_difference)) if flagged else 0,
+        "model_version": "payroll-anomaly-v1"
+    }
