@@ -2,9 +2,13 @@ from pathlib import Path
 import joblib
 import numpy as np
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Header
 from pydantic import BaseModel, Field
-from app.chatbot_service import chat
+from app.chatbot_service import (
+    chat,
+    get_session,
+    save_conversation
+)
 
 app = FastAPI(title="CortexHR API", version="1.0.0")
 
@@ -57,6 +61,7 @@ class AnomalyOut(BaseModel):
 
 class ChatbotIn(BaseModel):
     message: str = Field(..., min_length=1, max_length=1000)
+    session_id: str = "default"
 
 
 class ChatbotOut(BaseModel):
@@ -148,9 +153,55 @@ def anomaly_payroll(row: PayrollIn):
 
 # CHATBOT API - TASK 9
 
+# CHATBOT API - TASK 10: CONVERSATION MEMORY
+
 @app.post("/v1/chatbot/chat", response_model=ChatbotOut)
 def chatbot_endpoint(row: ChatbotIn):
 
-    result = chat(row.message)
+    # Get conversation session
+    session = get_session(row.session_id)
+
+    message = row.message.lower().strip()
+
+    # Check conversation memory questions
+    if any(word in message for word in [
+        "what did i ask you before",
+        "what did i say before",
+        "previous message",
+        "remember my last message"
+    ]):
+
+        history = session["history"]
+
+        if history:
+            previous_message = history[-1]["user"]
+
+            result = {
+                "intent": "conversation_memory",
+                "confidence": 1.0,
+                "reply": f"Your previous message was: {previous_message}",
+                "fallback": False
+            }
+        else:
+            result = {
+                "intent": "conversation_memory",
+                "confidence": 1.0,
+                "reply": "There is no previous conversation.",
+                "fallback": False
+            }
+
+    else:
+        # Normal chatbot response
+        result = chat(row.message)
+
+    # Save conversation
+    save_conversation(
+        row.session_id,
+        row.message,
+        result["reply"]
+    )
+
+    # Remember last intent
+    session["last_intent"] = result.get("intent")
 
     return result

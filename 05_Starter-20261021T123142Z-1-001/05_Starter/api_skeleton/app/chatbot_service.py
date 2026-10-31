@@ -5,6 +5,10 @@
 
 import joblib
 import re
+import requests
+import csv
+from collections import defaultdict
+from datetime import datetime
 
 from pathlib import Path
 try:
@@ -13,8 +17,59 @@ except ImportError:
     from chatbot_faq import get_faq_answer
 
 
+    # TASK 10 - Conversation Memory
+
+SESSIONS = {}
+
+MOCK_HR_URL = "http://127.0.0.1:9000"
+
+# Conversation memory functions
+def get_session(session_id):
+
+    if session_id not in SESSIONS:
+        SESSIONS[session_id] = {
+            "history": [],
+            "employee_id": None,
+            "last_intent": None,
+            "updated_at": None
+        }
+
+    return SESSIONS[session_id]
+
+
+def save_conversation(session_id, message, response):
+
+    session = get_session(session_id)
+
+    session["history"].append({
+        "user": message,
+        "assistant": response
+    })
+
+    session["history"] = session["history"][-10:]
+
+    session["updated_at"] = datetime.now().isoformat()
+
+
 # Load trained model
 BASE_DIR = Path(__file__).resolve().parent
+
+# Load employee information
+EMPLOYEE_FILE = (
+    BASE_DIR.parent.parent
+    / "mock_services"
+    / "mock_data"
+    / "employees.csv"
+)
+
+with open(EMPLOYEE_FILE, "r", encoding="utf-8") as file:
+    EMPLOYEES = list(csv.DictReader(file))
+
+# Create employee name lookup
+EMPLOYEE_NAMES = {
+    emp["full_name"].lower(): emp["employee_id"]
+    for emp in EMPLOYEES
+}
 
 MODEL_PATH = BASE_DIR / "models" / "chatbot_nlu_model.pkl"
 
