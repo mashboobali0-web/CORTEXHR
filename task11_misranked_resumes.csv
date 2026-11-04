@@ -1,0 +1,6 @@
+job_id,resume_id,rank,final_score,human_suitability_score,required_skill_coverage,nice_skill_coverage,reviewer_note
+J05,RES-0166,6,0.8105,5,1.0,0.75,Strong match
+J04,RES-0091,8,0.7389,5,1.0,0.4,Strong match
+J10,RES-0154,9,0.7358,5,0.8,1.0,Strong match
+J09,RES-0012,7,0.729,5,0.8,0.75,Strong match
+J04,RES-0088,9,0.699,5,1.0,0.4,Strong match
