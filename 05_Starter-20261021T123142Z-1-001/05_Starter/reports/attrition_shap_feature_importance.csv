@@ -1,0 +1,129 @@
+feature,importance
+numeric__last_engagement_score,0.44258675311430107
+numeric__months_since_last_raise,0.25796226590377913
+numeric__manager_changes_12m,0.24912343815233684
+numeric__tenure_months,0.1958405773456
+numeric__last_raise_pct,0.15932273566996227
+numeric__attendance_rate_3m,0.15077235108691234
+numeric__wfh_share_3m,0.1431452189698483
+numeric__comp_ratio,0.12443315601145874
+numeric__last_performance_rating,0.10608598543046532
+numeric__dept_attrition_rate_prior_12m,0.099201900400657
+numeric__total_experience_years,0.0769511461725326
+numeric__commute_distance_km,0.07499835656466422
+numeric__months_since_last_promotion,0.0742189456745937
+numeric__paid_leave_days_6m,0.07133936111683771
+numeric__training_hours_12m,0.0711719724054205
+numeric__avg_hours_worked_3m,0.06255581964062748
+numeric__raises_received,0.054700378959680884
+categorical__role_id_R006,0.04279374007904764
+numeric__avg_overtime_hours_per_month_3m,0.0337790244941803
+numeric__previous_employers_count,0.02850848358959197
+numeric__job_level,0.028143036100087865
+categorical__role_id_R012,0.02221634199457014
+numeric__unpaid_leave_days_6m,0.018845145300502273
+categorical__work_location_Mumbai,0.01862897714828993
+categorical__department_id_D06,0.0185460438608098
+numeric__late_arrivals_3m,0.015170379048068859
+categorical__highest_education_B.E. Electronics,0.013307120893815553
+categorical__work_location_Delhi NCR,0.012440688073546393
+categorical__highest_education_B.Sc,0.012272034282755973
+categorical__department_id_D08,0.01193720861986816
+numeric__annual_fixed_pay,0.01164808826278731
+categorical__highest_education_B.Tech Information Technology,0.010581738909034568
+numeric__internal_transfers,0.010286144285305903
+categorical__work_location_Hyderabad,0.010052299992880613
+categorical__role_id_R018,0.007834764111797675
+categorical__department_id_D10,0.006825120598320231
+categorical__work_location_Bengaluru,0.00594725070784262
+categorical__department_id_D04,0.005777787868381219
+categorical__role_id_R033,0.004924960639599863
+categorical__role_id_R007,0.004388787327331472
+categorical__highest_education_B.Sc Computer Science,0.004078467305133405
+categorical__work_location_Erode,0.004003593471966246
+categorical__department_id_D01,0.002940265457769419
+categorical__highest_education_MCA,0.0022286010676577893
+categorical__highest_education_M.Tech,0.0022181289155703767
+categorical__employment_type_Permanent,0.0013243174992539338
+categorical__role_id_R023,0.0011616741309648628
+numeric__promotions_received,0.001101597937702442
+categorical__work_location_Chennai,0.0010299780207714496
+categorical__highest_education_Diploma Engineering,0.001029294914574609
+categorical__work_location_Pune,0.000997504236575198
+categorical__work_mode_Hybrid,0.0007284666252175892
+categorical__department_id_D03,0.0006065339979036033
+categorical__highest_education_B.Com,0.00047534863361760354
+categorical__department_id_D02,0.0
+categorical__department_id_D07,0.0
+categorical__role_id_R005,0.0
+categorical__role_id_R004,0.0
+categorical__role_id_R010,0.0
+categorical__role_id_R008,0.0
+categorical__role_id_R011,0.0
+categorical__role_id_R003,0.0
+categorical__role_id_R002,0.0
+categorical__department_id_D05,0.0
+categorical__role_id_R035,0.0
+categorical__role_id_R034,0.0
+categorical__role_id_R031,0.0
+categorical__role_id_R030,0.0
+categorical__role_id_R028,0.0
+categorical__role_id_R029,0.0
+categorical__role_id_R026,0.0
+categorical__role_id_R025,0.0
+categorical__role_id_R017,0.0
+categorical__role_id_R024,0.0
+categorical__role_id_R022,0.0
+categorical__role_id_R020,0.0
+categorical__role_id_R019,0.0
+categorical__role_id_R013,0.0
+categorical__role_id_R015,0.0
+categorical__role_id_R016,0.0
+categorical__department_id_D09,0.0
+categorical__role_id_R053,0.0
+categorical__role_id_R055,0.0
+categorical__role_id_R051,0.0
+categorical__role_id_R050,0.0
+categorical__role_id_R048,0.0
+categorical__role_id_R052,0.0
+categorical__role_id_R036,0.0
+categorical__role_id_R046,0.0
+categorical__role_id_R037,0.0
+categorical__role_id_R039,0.0
+categorical__role_id_R040,0.0
+categorical__role_id_R041,0.0
+categorical__role_id_R042,0.0
+categorical__role_id_R044,0.0
+categorical__role_id_R045,0.0
+categorical__work_location_chennai,0.0
+categorical__work_location_bengaluru,0.0
+categorical__work_location_Kochi,0.0
+categorical__work_location_Madras,0.0
+categorical__work_location_Bangalore,0.0
+categorical__role_id_R057,0.0
+categorical__work_location_Coimbatore,0.0
+categorical__work_location_Delhi-NCR,0.0
+categorical__role_id_R056,0.0
+categorical__role_id_R047,0.0
+categorical__highest_education_B.A.,0.0
+categorical__employment_type_Fixed-Term Contract,0.0
+categorical__highest_education_B.A. Psychology,0.0
+categorical__highest_education_B.A. Mass Communication,0.0
+categorical__work_mode_Remote,0.0
+categorical__work_mode_Onsite,0.0
+categorical__highest_education_B.E. Mechanical,0.0
+categorical__highest_education_B.Com LLB,0.0
+categorical__highest_education_B.Des,0.0
+categorical__highest_education_B.E. Computer Science,0.0
+categorical__highest_education_CMA,0.0
+categorical__highest_education_CS,0.0
+categorical__highest_education_CA,0.0
+categorical__highest_education_BBA,0.0
+categorical__highest_education_LLM,0.0
+categorical__highest_education_LLB,0.0
+categorical__highest_education_M.Com,0.0
+categorical__highest_education_M.A. Social Work,0.0
+categorical__highest_education_M.Sc Statistics,0.0
+categorical__highest_education_MBA,0.0
+categorical__highest_education_MBA Finance,0.0
+categorical__highest_education_MBA HR,0.0
