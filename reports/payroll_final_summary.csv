@@ -1,0 +1,6 @@
+metric,value
+total_payroll_records,2469
+rule_based_anomalies,63
+isolation_forest_anomalies,124
+combined_suspicious_records,124
+records_flagged_by_both_methods,63

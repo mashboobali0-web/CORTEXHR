@@ -1,0 +1,9 @@
+rule_name,flagged_records
+duplicate_payment,0
+negative_net_pay,0
+zero_net_pay,0
+negative_gross_pay,0
+overtime_spike,0
+high_deductions,63
+negative_deductions,0
+missing_critical_payroll,0
