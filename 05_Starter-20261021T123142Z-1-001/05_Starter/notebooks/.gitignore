@@ -1,5 +1,9 @@
 # Dataset files
 *.csv
+!task15_gender_fairness.csv
+!task15_age_fairness.csv
+!task15_gender_joblevel.csv
+!task15_age_joblevel.csv
 *.zip
 03_Data-*/
 05_starter-*/
