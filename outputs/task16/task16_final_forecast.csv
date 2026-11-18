@@ -1,0 +1,13 @@
+forecast_id,metric,department_id,forecast_month,forecast_value,lower_80,upper_80,method,trained_through,model_version
+FC-0001,headcount_end,ALL,2026-10-01,442.91,437.52,448.3,"SARIMAX(1,1,1)x(1,0,0,12) with event indicators",2026-09,sarimax-event-v1
+FC-0002,headcount_end,ALL,2026-11-01,445.33,437.68,452.97,"SARIMAX(1,1,1)x(1,0,0,12) with event indicators",2026-09,sarimax-event-v1
+FC-0003,headcount_end,ALL,2026-12-01,448.52,439.14,457.91,"SARIMAX(1,1,1)x(1,0,0,12) with event indicators",2026-09,sarimax-event-v1
+FC-0004,headcount_end,ALL,2027-01-01,452.5,441.63,463.37,"SARIMAX(1,1,1)x(1,0,0,12) with event indicators",2026-09,sarimax-event-v1
+FC-0005,headcount_end,ALL,2027-02-01,455.66,443.48,467.84,"SARIMAX(1,1,1)x(1,0,0,12) with event indicators",2026-09,sarimax-event-v1
+FC-0006,headcount_end,ALL,2027-03-01,457.47,444.09,470.85,"SARIMAX(1,1,1)x(1,0,0,12) with event indicators",2026-09,sarimax-event-v1
+FC-0007,exits,ALL,2026-10-01,5.14,2.56,7.73,"SARIMAX(1,1,1)x(1,0,0,12) with event indicators",2026-09,sarimax-event-v1
+FC-0008,exits,ALL,2026-11-01,4.44,1.84,7.03,"SARIMAX(1,1,1)x(1,0,0,12) with event indicators",2026-09,sarimax-event-v1
+FC-0009,exits,ALL,2026-12-01,4.44,1.83,7.05,"SARIMAX(1,1,1)x(1,0,0,12) with event indicators",2026-09,sarimax-event-v1
+FC-0010,exits,ALL,2027-01-01,3.87,1.25,6.5,"SARIMAX(1,1,1)x(1,0,0,12) with event indicators",2026-09,sarimax-event-v1
+FC-0011,exits,ALL,2027-02-01,4.44,1.8,7.07,"SARIMAX(1,1,1)x(1,0,0,12) with event indicators",2026-09,sarimax-event-v1
+FC-0012,exits,ALL,2027-03-01,4.58,1.93,7.23,"SARIMAX(1,1,1)x(1,0,0,12) with event indicators",2026-09,sarimax-event-v1

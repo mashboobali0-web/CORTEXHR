@@ -1,0 +1,13 @@
+forecast_month,metric,forecast_value
+2026-10-01,headcount_end,420.33
+2026-11-01,headcount_end,421.33
+2026-12-01,headcount_end,425.33
+2027-01-01,headcount_end,432.33
+2027-02-01,headcount_end,436.33
+2027-03-01,headcount_end,435.33
+2026-10-01,exits,9.92
+2026-11-01,exits,4.92
+2026-12-01,exits,4.92
+2027-01-01,exits,0.92
+2027-02-01,exits,4.92
+2027-03-01,exits,5.92
