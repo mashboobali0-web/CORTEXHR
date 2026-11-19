@@ -1,0 +1,9 @@
+{
+    "model_version": "attrition-v2",
+    "algorithm": "LightGBM",
+    "calibration": "Sigmoid",
+    "original_brier_score": 0.1555,
+    "calibrated_brier_score": 0.1145,
+    "roc_auc": 0.6834,
+    "pr_auc": 0.3089
+}
