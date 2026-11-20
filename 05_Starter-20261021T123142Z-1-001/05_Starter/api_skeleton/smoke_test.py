@@ -2,7 +2,7 @@ import json
 import requests
 from pathlib import Path
 
-BASE_URL = "http://127.0.0.1:8000"
+BASE_URL = "https://cortexhr-api-p3am.onrender.com"
 
 # Load actual attrition feature names
 BASE_DIR = Path(__file__).resolve().parent

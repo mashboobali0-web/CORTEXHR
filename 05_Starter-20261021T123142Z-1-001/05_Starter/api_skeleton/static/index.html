@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CortexHR AI Dashboard</title>
+
+<style>
+:root {
+    --primary: #2563eb;
+    --light: #eff6ff;
+    --dark: #123b70;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: linear-gradient(120deg, #102a56, #2563eb);
+    color: white;
+    padding: 24px 30px;
+}
+
+header h1 { margin: 0; }
+header p { color: #dbeafe; margin-bottom: 0; }
+
+.layout {
+    display: flex;
+    min-height: calc(100vh - 100px);
+}
+
+nav {
+    width: 250px;
+    background: #172b4d;
+    padding: 20px 12px;
+}
+
+nav button {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 9px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: white;
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+nav button:hover,
+nav button.active {
+    background: var(--primary);
+}
+
+main {
+    flex: 1;
+    padding: 30px;
+}
+
+.welcome { margin-bottom: 25px; }
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    cursor: pointer;
+    border-top: 5px solid var(--theme);
+    box-shadow: 0 4px 12px rgba(0,0,0,.06);
+    transition: .2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0,0,0,.12);
+}
+
+.card h3 { color: var(--theme); }
+
+.module {
+    display: none;
+    max-width: 800px;
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    border-top: 6px solid var(--primary);
+    box-shadow: 0 4px 15px rgba(0,0,0,.07);
+}
+
+.module.active { display: block; }
+
+.module h2 { color: var(--primary); }
+
+.module input,
+.module select,
+.module textarea {
+    width: 100%;
+    padding: 11px;
+    margin: 7px 0 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+.module input:focus,
+.module textarea:focus {
+    outline: 2px solid var(--light);
+    border-color: var(--primary);
+}
+
+.module label { font-weight: bold; }
+
+.action {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.action:hover { filter: brightness(.9); }
+
+.result {
+    display: none;
+    margin-top: 20px;
+    padding: 16px;
+    background: var(--light);
+    color: #1e293b;
+    border-left: 5px solid var(--primary);
+    border-radius: 7px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.back {
+    margin-bottom: 20px;
+    cursor: pointer;
+    color: var(--primary);
+    font-weight: bold;
+}
+
+#attendance {
+    --primary: #0d9488;
+    --light: #ccfbf1;
+}
+
+#payroll {
+    --primary: #16a34a;
+    --light: #dcfce7;
+}
+
+#attrition {
+    --primary: #9333ea;
+    --light: #f3e8ff;
+}
+
+#chatbot {
+    --primary: #4f46e5;
+    --light: #e0e7ff;
+}
+
+#payband {
+    --primary: #ea580c;
+    --light: #ffedd5;
+}
+
+#resume {
+    --primary: #db2777;
+    --light: #fce7f3;
+}
+
+#forecast {
+    --primary: #0284c7;
+    --light: #e0f2fe;
+}
+
+#attendanceCard { --theme: #0d9488; }
+#payrollCard { --theme: #16a34a; }
+#attritionCard { --theme: #9333ea; }
+#chatbotCard { --theme: #4f46e5; }
+#paybandCard { --theme: #ea580c; }
+#resumeCard { --theme: #db2777; }
+#forecastCard { --theme: #0284c7; }
+
+@media(max-width:700px) {
+    .layout { flex-direction: column; }
+    nav { width: 100%; }
+    nav button {
+        display: inline-block;
+        width: auto;
+    }
+    main { padding: 15px; }
+}
+.attrition-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 15px;
+    border-left: 6px solid #8b5cf6;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    margin-top: 20px;
+}
+
+.attrition-card h3 {
+    color: #6d28d9;
+}
+
+.probability {
+    font-size: 42px;
+    font-weight: bold;
+    color: #6d28d9;
+    margin-top: 20px;
+}
+
+.progress-track {
+    height: 14px;
+    background: #e5e7eb;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #8b5cf6;
+    border-radius: 20px;
+}
+
+.prediction-status {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.attrition-card details {
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+.attrition-card pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Attendance Result Card */
+.attendance-card {
+    border-left: 6px solid #06b6d4;
+    background: linear-gradient(135deg, #ecfeff, #f0f9ff);
+    padding: 24px;
+    border-radius: 14px;
+    margin-top: 20px;
+    box-shadow: 0 5px 18px rgba(6, 182, 212, 0.12);
+}
+
+.attendance-card h3 {
+    color: #0891b2;
+    margin-bottom: 18px;
+}
+
+.attendance-status {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.attendance-normal {
+    color: #059669;
+}
+
+.attendance-flagged {
+    color: #dc2626;
+}
+
+.attendance-card .metric {
+    padding: 12px;
+    background: white;
+    border-radius: 9px;
+    margin: 8px 0;
+}
+
+.attendance-card details {
+    margin-top: 15px;
+}
+
+.attendance-card pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Payroll Result Card */
+.payroll-card {
+    border-left: 6px solid #16a34a;
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+    padding: 24px;
+    border-radius: 14px;
+    margin-top: 20px;
+    box-shadow: 0 5px 18px rgba(22, 163, 74, 0.12);
+}
+
+.payroll-card h3 {
+    color: #15803d;
+    margin-bottom: 18px;
+}
+
+.payroll-card .metric {
+    padding: 12px;
+    background: white;
+    border-radius: 9px;
+    margin: 8px 0;
+}
+
+.payroll-flagged {
+    color: #dc2626;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.payroll-normal {
+    color: #15803d;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.payroll-card pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Attrition Result Card */
+.attrition-card {
+    border-left: 6px solid #8b5cf6;
+    background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+    padding: 24px;
+    border-radius: 14px;
+    margin-top: 20px;
+    box-shadow: 0 5px 18px rgba(139, 92, 246, 0.12);
+}
+
+.attrition-card h3 {
+    color: #7c3aed;
+    margin-bottom: 18px;
+}
+
+.attrition-card .metric {
+    padding: 12px;
+    background: white;
+    border-radius: 9px;
+    margin: 8px 0;
+}
+
+.attrition-risk {
+    color: #dc2626;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.attrition-safe {
+    color: #059669;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.attrition-card pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>⚡ CortexHR</h1>
+    <p>AI-Powered Human Resource Management Dashboard</p>
+</header>
+
+<div class="layout">
+
+<nav>
+    <button class="active" onclick="showHome()">🏠 Dashboard</button>
+    <button onclick="showModule('attendance')">📅 Attendance</button>
+    <button onclick="showModule('payroll')">💰 Payroll</button>
+    <button onclick="showModule('attrition')">📊 Attrition</button>
+    <button onclick="showModule('chatbot')">🤖 HR Chatbot</button>
+    <button onclick="showModule('payband')">💼 Pay-Band</button>
+    <button onclick="showModule('resume')">📄 Resume Ranking</button>
+    <button onclick="showModule('forecast')">📈 Workforce Forecast</button>
+</nav>
+
+<main>
+
+<section id="home">
+    <div class="welcome">
+        <h2>Welcome to CortexHR</h2>
+        <p>Select an AI-powered module to get started.</p>
+    </div>
+
+    <div class="cards">
+        <div class="card" id="attendanceCard" onclick="showModule('attendance')">
+            <h3>📅 Attendance</h3>
+            <p>Detect unusual attendance patterns.</p>
+        </div>
+
+        <div class="card" id="payrollCard" onclick="showModule('payroll')">
+            <h3>💰 Payroll</h3>
+            <p>Identify possible payroll anomalies.</p>
+        </div>
+
+        <div class="card" id="attritionCard" onclick="showModule('attrition')">
+            <h3>📊 Attrition</h3>
+            <p>Predict employee attrition risk.</p>
+        </div>
+
+        <div class="card" id="chatbotCard" onclick="showModule('chatbot')">
+            <h3>🤖 HR Chatbot</h3>
+            <p>Ask HR-related questions.</p>
+        </div>
+
+        <div class="card" id="paybandCard" onclick="showModule('payband')">
+            <h3>💼 Pay-Band</h3>
+            <p>Predict employee salary.</p>
+        </div>
+
+        <div class="card" id="resumeCard" onclick="showModule('resume')">
+            <h3>📄 Resume Ranking</h3>
+            <p>Rank resumes against job descriptions.</p>
+        </div>
+
+        <div class="card" id="forecastCard" onclick="showModule('forecast')">
+            <h3>📈 Workforce Forecast</h3>
+            <p>Forecast future workforce headcount.</p>
+        </div>
+    </div>
+</section>
+
+<section id="attendance" class="module">
+    <div class="back" onclick="showHome()">← Dashboard</div>
+    <h2>📅 Attendance Anomaly Detection</h2>
+
+    <label>Employee ID</label>
+    <input id="att_employee" value="TEST-001">
+
+    <label>Scheduled Days</label>
+    <input id="att_scheduled" type="number" value="22">
+
+    <label>Present Days</label>
+    <input id="att_present" type="number" value="15">
+
+    <label>WFH Days</label>
+    <input id="att_wfh" type="number" value="2">
+
+    <label>Paid Leave Days</label>
+    <input id="att_paid" type="number" value="1">
+
+    <label>Unpaid Absence Days</label>
+    <input id="att_unpaid" type="number" value="3">
+
+    <label>Late Arrivals</label>
+    <input id="att_late" type="number" value="4">
+
+    <label>Attendance Rate</label>
+    <input id="att_rate" type="number" step="0.01" value="0.68">
+
+    <button class="action" onclick="runAttendance()">Analyze Attendance</button>
+    <div id="att_result" class="result"></div>
+</section>
+
+<section id="payroll" class="module">
+    <div class="back" onclick="showHome()">← Dashboard</div>
+    <h2>💰 Payroll Anomaly Detection</h2>
+
+    <label>Employee ID</label>
+    <input id="pay_employee" value="TEST-PAY-001">
+
+    <label>Gross Pay</label>
+    <input id="pay_gross" type="number" value="50000">
+
+    <label>Total Deductions</label>
+    <input id="pay_deductions" type="number" value="10000">
+
+    <label>Net Pay</label>
+    <input id="pay_net" type="number" value="40000">
+
+    <button class="action" onclick="runPayroll()">Analyze Payroll</button>
+    <div id="pay_result" class="result"></div>
+</section>
+
+<section id="attrition" class="module">
+    <div class="back" onclick="showHome()">← Dashboard</div>
+
+    <h2>📊 Employee Attrition Prediction</h2>
+    <p>Enter employee details to estimate attrition probability.</p>
+
+    <label>Employee ID</label>
+    <input id="at_employee" value="EMP-DEMO-001">
+
+    <h3>Employment Details</h3>
+
+    <label>Department ID</label>
+    <input id="at_department" value="D01">
+
+    <label>Role ID</label>
+    <input id="at_role" value="J03">
+
+    <label>Job Level</label>
+    <select id="at_job_level">
+        <option>L1</option>
+        <option selected>L2</option>
+        <option>L3</option>
+        <option>L4</option>
+        <option>L5</option>
+    </select>
+
+    <label>Work Location</label>
+    <input id="at_location" value="Kerala">
+
+    <label>Work Mode</label>
+    <input id="at_mode" value="Hybrid">
+
+    <label>Employment Type</label>
+    <input id="at_employment" value="Full-time">
+
+    <label>Highest Education</label>
+    <input id="at_education" value="Bachelor">
+
+    <h3>Experience Details</h3>
+
+    <label>Tenure (Months)</label>
+    <input id="at_tenure" type="number" value="24">
+
+    <label>Total Experience (Years)</label>
+    <input id="at_experience" type="number" step="0.1" value="3">
+
+    <label>Previous Employers Count</label>
+    <input id="at_employers" type="number" value="1">
+
+    <label>Commute Distance (KM)</label>
+    <input id="at_commute" type="number" step="0.1" value="10">
+
+    <h3>Salary and Career Growth</h3>
+
+    <label>Annual Fixed Pay</label>
+    <input id="at_salary" type="number" value="500000">
+
+    <label>Compa Ratio</label>
+    <input id="at_compa" type="number" step="0.01" value="1.0">
+
+    <label>Raises Received</label>
+    <input id="at_raises" type="number" value="1">
+
+    <label>Last Raise Percentage</label>
+    <input id="at_raise_pct" type="number" step="0.1" value="8">
+
+    <label>Months Since Last Raise</label>
+    <input id="at_raise_months" type="number" value="8">
+
+    <label>Promotions Received</label>
+    <input id="at_promotions" type="number" value="0">
+
+    <label>Months Since Last Promotion</label>
+    <input id="at_promotion_months" type="number" value="24">
+
+    <label>Internal Transfers</label>
+    <input id="at_transfers" type="number" value="0">
+
+    <h3>Performance and Engagement</h3>
+
+    <label>Last Performance Rating</label>
+    <input id="at_performance" type="number" step="0.1" value="3">
+
+    <label>Last Engagement Score</label>
+    <input id="at_engagement" type="number" step="0.1" value="3">
+
+    <label>Manager Changes (12 Months)</label>
+    <input id="at_manager" type="number" value="0">
+
+    <label>Training Hours (12 Months)</label>
+    <input id="at_training" type="number" value="20">
+
+    <h3>Attendance and Workload</h3>
+
+    <label>Attendance Rate (3 Months)</label>
+    <input id="at_attendance" type="number" step="0.01" value="0.95">
+
+    <label>Late Arrivals (3 Months)</label>
+    <input id="at_late" type="number" value="2">
+
+    <label>Average Overtime Hours per Month (3 Months)</label>
+    <input id="at_overtime" type="number" step="0.1" value="5">
+
+    <label>Average Hours Worked (3 Months)</label>
+    <input id="at_hours" type="number" step="0.1" value="40">
+
+    <label>WFH Share (3 Months)</label>
+    <input id="at_wfh" type="number" step="0.01" value="0.4">
+
+    <label>Unpaid Leave Days (6 Months)</label>
+    <input id="at_unpaid" type="number" value="0">
+
+    <label>Paid Leave Days (6 Months)</label>
+    <input id="at_paid" type="number" value="5">
+
+    <label>Department Attrition Rate (Previous 12 Months)</label>
+    <input id="at_dept_attrition" type="number" step="0.01" value="0.10">
+
+    <button class="action" onclick="runAttrition()">
+        Predict Attrition
+    </button>
+
+    <div id="attrition_result" class="result"></div>
+</section>
+
+<section id="chatbot" class="module">
+    <div class="back" onclick="showHome()">← Dashboard</div>
+    <h2>🤖 CortexHR Assistant</h2>
+
+    <label>Your Question</label>
+    <textarea id="chat_message" rows="4" placeholder="Ask an HR-related question..."></textarea>
+
+    <label>Session ID</label>
+    <input id="chat_session" value="dashboard-session">
+
+    <button class="action" onclick="runChat()">Send Message</button>
+    <div id="chat_result" class="result"></div>
+</section>
+
+<section id="payband" class="module">
+    <div class="back" onclick="showHome()">← Dashboard</div>
+    <h2>💼 Pay-Band Prediction</h2>
+
+    <label>Role ID</label>
+    <input id="pb_role" value="D03">
+
+    <label>Job Level</label>
+    <input id="pb_level" value="3">
+
+    <label>Prior Experience (Years)</label>
+    <input id="pb_experience" type="number" value="3">
+
+    <label>Work Location</label>
+    <input id="pb_location" value="Kerala">
+
+    <label>Highest Education</label>
+    <input id="pb_education" value="Bachelor">
+
+    <label>Skills Count</label>
+    <input id="pb_skills" type="number" value="6">
+
+    <label>Market Index</label>
+    <input id="pb_market" type="number" step="0.01" value="1.0">
+
+    <button class="action" onclick="runPayband()">Predict Salary</button>
+    <div id="pb_result" class="result"></div>
+</section>
+
+<section id="resume" class="module">
+    <div class="back" onclick="showHome()">← Dashboard</div>
+    <h2>📄 Resume Ranking</h2>
+
+    <label>Job ID</label>
+    <input id="resume_job" value="J03">
+
+    <label>Number of Results</label>
+    <input id="resume_topk" type="number" value="5" min="1" max="50">
+
+    <button class="action" onclick="runResume()">Rank Resumes</button>
+    <div id="resume_result" class="result"></div>
+</section>
+
+<section id="forecast" class="module">
+    <div class="back" onclick="showHome()">← Dashboard</div>
+    <h2>📈 Workforce Forecast</h2>
+
+    <label>Department ID</label>
+    <input id="forecast_department" value="ALL">
+
+    <label>Metric</label>
+    <select id="forecast_metric">
+        <option value="headcount_end">Headcount End</option>
+    </select>
+
+    <button class="action" onclick="runForecast()">Get Forecast</button>
+    <div id="forecast_result" class="result"></div>
+</section>
+
+</main>
+</div>
+
+<script>
+function showHome() {
+    document.getElementById("home").style.display = "block";
+
+    document.querySelectorAll(".module").forEach(
+        m => m.classList.remove("active")
+    );
+
+    document.querySelectorAll("nav button").forEach(
+        b => b.classList.remove("active")
+    );
+
+    document.querySelector("nav button").classList.add("active");
+}
+
+function showModule(id) {
+    document.getElementById("home").style.display = "none";
+
+    document.querySelectorAll(".module").forEach(
+        m => m.classList.remove("active")
+    );
+
+    document.getElementById(id).classList.add("active");
+
+    document.querySelectorAll("nav button").forEach(
+        b => b.classList.remove("active")
+    );
+
+    const buttons = Array.from(document.querySelectorAll("nav button"));
+    const selected = buttons.find(b => b.getAttribute("onclick") === `showModule('${id}')`);
+
+    if (selected) selected.classList.add("active");
+}
+
+async function apiRequest(url, method, data, resultId) {
+    const box = document.getElementById(resultId);
+    box.style.display = "block";
+    box.innerText = "Processing...";
+
+    try {
+        const options = {
+            method,
+            headers: {}
+        };
+
+        if (data !== null) {
+            options.headers["Content-Type"] = "application/json";
+            options.body = JSON.stringify(data);
+        }
+
+        const response = await fetch(url, options);
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(JSON.stringify(result));
+        }
+
+        if (url === "/v1/attrition/predict") {
+
+    const probability = result.attrition_probability * 100;
+
+    const prediction = result.predicted_attrition
+        ? "Likely to Leave"
+        : "Not Predicted to Leave";
+
+    const statusColor = result.predicted_attrition
+        ? "#dc2626"
+        : "#16a34a";
+
+    box.innerHTML = `
+        <div class="attrition-card">
+
+            <h3>📊 Employee Attrition Assessment</h3>
+
+            <p>
+                <strong>Employee ID:</strong>
+                ${escapeHTML(result.employee_id)}
+            </p>
+
+            <div class="probability">
+                ${probability.toFixed(2)}%
+            </div>
+
+            <p>Attrition Probability</p>
+
+            <div class="progress-track">
+                <div class="progress-fill"
+                     style="width:${Math.min(100, Math.max(0, probability))}%">
+                </div>
+            </div>
+
+            <div class="prediction-status"
+                 style="color:${statusColor}">
+                ${prediction}
+            </div>
+
+            <p>
+                <strong>Model Version:</strong>
+                ${escapeHTML(result.model_version)}
+            </p>
+
+        </div>
+    `;
+
+} else {
+
+    if (resultId === "att_result") {
+    const status = result.flagged ? "⚠️ Unusual Attendance Detected" : "✅ Normal Attendance";
+
+    box.innerHTML = `
+        <div class="attendance-card">
+            <h3>📊 Attendance Analysis Result</h3>
+
+            <div class="metric">
+                <strong>Employee ID:</strong> ${result.employee_id}
+            </div>
+
+            <div class="attendance-status ${result.flagged ? "attendance-flagged" : "attendance-normal"}">
+                ${status}
+            </div>
+
+            <div class="metric">
+                <strong>Anomaly Score:</strong> ${Number(result.anomaly_score).toFixed(4)}
+            </div>
+
+            <div class="metric">
+                <strong>Reason:</strong> ${result.reason_text}
+            </div>
+
+            <div class="metric">
+                <strong>Money at Risk:</strong> ${result.money_at_risk ?? "Not applicable"}
+            </div>
+
+            <div class="metric">
+                <strong>Model Version:</strong> ${result.model_version}
+            </div>
+
+        </div>
+    `;
+} else {
+    if (resultId === "pay_result") {
+    const status = result.flagged
+        ? "⚠️ Unusual Payroll Detected"
+        : "✅ Normal Payroll";
+
+    box.innerHTML = `
+        <div class="payroll-card">
+            <h3>💰 Payroll Analysis Result</h3>
+
+            <div class="metric">
+                <strong>Employee ID:</strong> ${result.employee_id}
+            </div>
+
+            <div class="${result.flagged ? "payroll-flagged" : "payroll-normal"}">
+                ${status}
+            </div>
+
+            <div class="metric">
+                <strong>Anomaly Score:</strong>
+                ${Number(result.anomaly_score).toFixed(4)}
+            </div>
+
+            <div class="metric">
+                <strong>Reason:</strong> ${result.reason_text}
+            </div>
+
+            <div class="metric">
+                <strong>Money at Risk:</strong>
+                ${result.money_at_risk ?? "Not available"}
+            </div>
+
+            <div class="metric">
+                <strong>Model Version:</strong> ${result.model_version}
+            </div>
+
+            
+        </div>
+    `;
+}
+else if (resultId === "attrition_result") {
+    const probability = result.attrition_probability * 100;
+
+    const status = result.predicted_attrition
+        ? "⚠️ Predicted to Leave"
+        : "✅ Not Predicted to Leave";
+
+    box.innerHTML = `
+        <div class="attrition-card">
+            <h3>💜 Employee Attrition Analysis</h3>
+
+            <div class="metric">
+                <strong>Employee ID:</strong> ${result.employee_id}
+            </div>
+
+            <div class="${result.predicted_attrition ? "attrition-risk" : "attrition-safe"}">
+                ${status}
+            </div>
+
+            <div class="metric">
+                <strong>Attrition Probability:</strong>
+                ${probability.toFixed(2)}%
+            </div>
+
+            <div class="metric">
+                <strong>Model Version:</strong>
+                ${result.model_version}
+            </div>
+
+            
+        </div>
+    `;
+}
+ else {
+    function formatValue(value) {
+        if (Array.isArray(value)) {
+            return value.map((item, index) => {
+                return `<div class="metric">
+                    <strong>Result ${index + 1}</strong>
+                    ${formatValue(item)}
+                </div>`;
+            }).join("");
+        }
+
+        if (value !== null && typeof value === "object") {
+            return Object.entries(value).map(([key, val]) => `
+                <div class="metric">
+                    <strong>${escapeHTML(key.replace(/_/g, " "))}:</strong>
+                    ${formatValue(val)}
+                </div>
+            `).join("");
+        }
+
+        return escapeHTML(String(value ?? "Not available"));
+    }
+
+    if (result.reply) {
+    box.innerHTML = `
+        <div class="result-card">
+            <h3>🤖 CortexHR Assistant</h3>
+            <p>${escapeHTML(result.reply)}</p>
+        </div>
+    `;
+} else {
+    box.innerHTML = `
+        <div class="result-card">
+            <h3>Analysis Result</h3>
+            ${formatValue(result)}
+        </div>
+    `;
+}
+    
+}
+}
+
+}
+
+    } catch (error) {
+        box.innerText = "Error: " + error.message;
+    }
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function num(id) {
+    return Number(document.getElementById(id).value);
+}
+
+function runAttrition() {
+
+    const features = {
+        department_id: document.getElementById("at_department").value,
+        role_id: document.getElementById("at_role").value,
+        job_level: document.getElementById("at_job_level").value,
+        work_location: document.getElementById("at_location").value,
+        work_mode: document.getElementById("at_mode").value,
+        employment_type: document.getElementById("at_employment").value,
+        highest_education: document.getElementById("at_education").value,
+
+        tenure_months: num("at_tenure"),
+        total_experience_years: num("at_experience"),
+        previous_employers_count: num("at_employers"),
+        commute_distance_km: num("at_commute"),
+        annual_fixed_pay: num("at_salary"),
+        comp_ratio: num("at_compa"),
+        raises_received: num("at_raises"),
+        last_raise_pct: num("at_raise_pct"),
+        months_since_last_raise: num("at_raise_months"),
+        promotions_received: num("at_promotions"),
+        months_since_last_promotion: num("at_promotion_months"),
+        internal_transfers: num("at_transfers"),
+        last_performance_rating: num("at_performance"),
+        last_engagement_score: num("at_engagement"),
+        manager_changes_12m: num("at_manager"),
+        training_hours_12m: num("at_training"),
+        attendance_rate_3m: num("at_attendance"),
+        late_arrivals_3m: num("at_late"),
+        avg_overtime_hours_per_month_3m: num("at_overtime"),
+        avg_hours_worked_3m: num("at_hours"),
+        wfh_share_3m: num("at_wfh"),
+        unpaid_leave_days_6m: num("at_unpaid"),
+        paid_leave_days_6m: num("at_paid"),
+        dept_attrition_rate_prior_12m: num("at_dept_attrition")
+    };
+
+    const data = {
+        employee_id: document.getElementById("at_employee").value,
+        features: features
+    };
+
+    apiRequest(
+        "/v1/attrition/predict",
+        "POST",
+        data,
+        "attrition_result"
+    );
+}
+
+
+function runAttendance() {
+    apiRequest("/v1/anomaly/attendance", "POST", {
+        employee_id: document.getElementById("att_employee").value,
+        scheduled_days: num("att_scheduled"),
+        present_days: num("att_present"),
+        wfh_days: num("att_wfh"),
+        paid_leave_days: num("att_paid"),
+        unpaid_absence_days: num("att_unpaid"),
+        late_arrivals: num("att_late"),
+        attendance_rate: num("att_rate")
+    }, "att_result");
+}
+
+function runPayroll() {
+    apiRequest("/v1/anomaly/payroll", "POST", {
+        employee_id: document.getElementById("pay_employee").value,
+        gross_pay: num("pay_gross"),
+        total_deductions: num("pay_deductions"),
+        net_pay: num("pay_net")
+    }, "pay_result");
+}
+
+function runChat() {
+    apiRequest("/v1/chatbot/chat", "POST", {
+        message: document.getElementById("chat_message").value,
+        session_id: document.getElementById("chat_session").value
+    }, "chat_result");
+}
+
+function runPayband() {
+    apiRequest("/v1/payband/predict", "POST", {
+        role_id: document.getElementById("pb_role").value,
+        job_level: document.getElementById("pb_level").value,
+        prior_experience_years: num("pb_experience"),
+        work_location: document.getElementById("pb_location").value,
+        highest_education: document.getElementById("pb_education").value,
+        skills_count: num("pb_skills"),
+        market_index: num("pb_market")
+    }, "pb_result");
+}
+
+function runResume() {
+    apiRequest("/v1/resume/rank", "POST", {
+        job_id: document.getElementById("resume_job").value,
+        top_k: num("resume_topk")
+    }, "resume_result");
+}
+
+function runForecast() {
+    const department = encodeURIComponent(
+        document.getElementById("forecast_department").value
+    );
+
+    const metric = encodeURIComponent(
+        document.getElementById("forecast_metric").value
+    );
+
+    apiRequest(
+    "/v1/forecast/predict?department_id=" + department + "&metric=" + metric,
+    "GET",
+    null,
+    "forecast_result"
+    );
+}
+</script>
+
+</body>
+</html>

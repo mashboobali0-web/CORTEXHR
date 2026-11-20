@@ -7,6 +7,7 @@ from typing import Any
 from app.resume_service import rank_resumes
 
 from fastapi import FastAPI, HTTPException, Header
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 from app.chatbot_service import (
     chat,
@@ -15,6 +16,12 @@ from app.chatbot_service import (
 )
 
 app = FastAPI(title="CortexHR API", version="1.0.0")
+
+@app.get("/")
+def home():
+    return FileResponse(
+        Path(__file__).resolve().parent.parent / "static" / "index.html"
+    )
 
 # Project directories
 BASE_DIR = Path(__file__).resolve().parent
