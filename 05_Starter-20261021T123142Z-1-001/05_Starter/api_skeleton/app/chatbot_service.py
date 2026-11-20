@@ -80,7 +80,7 @@ model = saved_data["model"]
 
 
 # Confidence threshold (initial value)
-CONFIDENCE_THRESHOLD = 0.45
+CONFIDENCE_THRESHOLD = 0.40
 
 FALLBACK_MESSAGE = (
     "I'm sorry, I'm not sure about that. "
@@ -137,28 +137,11 @@ def chat(message):
 
     confidence = float(probabilities[best_index])
 
-    # Find FAQ answer first
-    answer = get_faq_answer(cleaned_message, intent)
+   # ==========================================
+    # 1. CONFIDENCE VALIDATION
+    # ==========================================
 
-# If FAQ answer is found, return it
-    if answer is not None:
-      return {
-        "intent": intent,
-        "confidence": round(confidence, 4),
-        "reply": answer,
-        "fallback": False
-    }
-
-# Safe fallback if FAQ is not found
     if confidence < CONFIDENCE_THRESHOLD:
-      return {
-        "intent": intent,
-        "confidence": round(confidence, 4),
-        "reply": FALLBACK_MESSAGE,
-        "fallback": True
-    }
-
-    if answer is None:
 
         return {
             "intent": intent,
@@ -167,9 +150,28 @@ def chat(message):
             "fallback": True
         }
 
+    # ==========================================
+    # 2. FAQ RESPONSE
+    # ==========================================
+
+    answer = get_faq_answer(cleaned_message, intent)
+
+    if answer is not None:
+
+        return {
+            "intent": intent,
+            "confidence": round(confidence, 4),
+            "reply": answer,
+            "fallback": False
+        }
+
+    # ==========================================
+    # 3. SAFE FALLBACK
+    # ==========================================
+
     return {
         "intent": intent,
         "confidence": round(confidence, 4),
-        "reply": answer,
-        "fallback": False
+        "reply": FALLBACK_MESSAGE,
+        "fallback": True
     }
