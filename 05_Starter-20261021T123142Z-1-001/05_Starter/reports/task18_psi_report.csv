@@ -1,0 +1,9 @@
+feature,psi,reference_missing,current_missing,status
+tenure_months,0.172907,0,0,WATCH
+total_experience_years,0.050252,0,0,OK
+annual_fixed_pay,0.159992,0,0,WATCH
+comp_ratio,0.098122,0,0,OK
+last_raise_pct,0.359298,202,96,ALERT
+attendance_rate_3m,1.60366,0,0,ALERT
+late_arrivals_3m,0.074936,0,0,OK
+avg_overtime_hours_per_month_3m,0.034833,0,0,OK

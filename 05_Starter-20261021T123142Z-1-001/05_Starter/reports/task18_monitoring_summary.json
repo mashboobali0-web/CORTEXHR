@@ -1,0 +1,15 @@
+{
+    "overall_status": "ALERT",
+    "psi_alerts": 2,
+    "psi_warnings": 2,
+    "resume_fairness": {
+        "total_comparisons": 250,
+        "unique_pairs": 25,
+        "average_score_gap": 0.0,
+        "maximum_score_gap": 0.0,
+        "different_scores": 0
+    },
+    "gender_pay_gap": 48941.91,
+    "age_pay_gap": 1588036.83,
+    "fairness_status": "REVIEW"
+}
