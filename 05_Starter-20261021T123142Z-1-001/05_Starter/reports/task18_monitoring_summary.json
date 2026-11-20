@@ -10,6 +10,8 @@
         "different_scores": 0
     },
     "gender_pay_gap": 48941.91,
+    "gender_pay_gap_percentage": 5.72,
     "age_pay_gap": 1588036.83,
+    "age_pay_gap_percentage": 77.63,
     "fairness_status": "REVIEW"
 }

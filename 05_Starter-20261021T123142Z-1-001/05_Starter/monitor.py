@@ -243,6 +243,12 @@ protected_salary = protected_salary.rename(
 
 # Merge salary and protected attributes
 
+salary["hire_id"] = salary["hire_id"].astype(str).str.strip()
+
+protected_salary["hire_id"] = (
+    protected_salary["hire_id"].astype(str).str.strip()
+)
+
 fairness_df = salary.merge(
     protected_salary[
         ["hire_id", "gender", "age_band"]
@@ -258,45 +264,60 @@ print("\nFAIRNESS DATASET:", fairness_df.shape)
 # ------------------------------------------
 # 3. GENDER PAY GAP
 # ------------------------------------------
-
 gender_report = fairness_df.groupby(
-    "gender"
+"gender"
 )["offered_annual_fixed"].agg(
-    ["count", "mean", "median"]
+["count", "mean", "median"]
 )
 
+highest_gender_salary = gender_report["mean"].max()
+lowest_gender_salary = gender_report["mean"].min()
+
 gender_gap = (
-    gender_report["mean"].max()
-    - gender_report["mean"].min()
+highest_gender_salary - lowest_gender_salary
+)
+
+gender_gap_percentage = (
+(gender_gap / highest_gender_salary) * 100
+if highest_gender_salary > 0 else 0
 )
 
 print("\nGENDER PAY GAP")
-
 print(gender_report.round(2))
 
-print("Gender gap:", round(gender_gap, 2))
+print("Absolute gender gap:", round(gender_gap, 2))
+print("Gender gap percentage:", round(gender_gap_percentage, 2), "%")
 
 
 # ------------------------------------------
 # 4. AGE PAY GAP
 # ------------------------------------------
 
+
+
 age_report = fairness_df.groupby(
-    "age_band"
+"age_band"
 )["offered_annual_fixed"].agg(
-    ["count", "mean", "median"]
+["count", "mean", "median"]
 )
 
+highest_age_salary = age_report["mean"].max()
+lowest_age_salary = age_report["mean"].min()
+
 age_gap = (
-    age_report["mean"].max()
-    - age_report["mean"].min()
+highest_age_salary - lowest_age_salary
+)
+
+age_gap_percentage = (
+(age_gap / highest_age_salary) * 100
+if highest_age_salary > 0 else 0
 )
 
 print("\nAGE PAY GAP")
-
 print(age_report.round(2))
 
-print("Age gap:", round(age_gap, 2))
+print("Absolute age gap:", round(age_gap, 2))
+print("Age gap percentage:", round(age_gap_percentage, 2), "%")
 
 
 # ------------------------------------------
@@ -326,6 +347,14 @@ overall_status = (
     else "OK"
 )
 
+gender_gap_percentage = (
+    gender_gap / gender_report["mean"].max()
+) * 100
+
+age_gap_percentage = (
+    age_gap / age_report["mean"].max()
+) * 100
+
 monitoring_summary = {
     "overall_status": overall_status,
     "psi_alerts": int(
@@ -336,7 +365,9 @@ monitoring_summary = {
     ),
     "resume_fairness": resume_summary,
     "gender_pay_gap": round(float(gender_gap), 2),
+    "gender_pay_gap_percentage": round(float(gender_gap_percentage), 2),
     "age_pay_gap": round(float(age_gap), 2),
+    "age_pay_gap_percentage": round(float(age_gap_percentage), 2),
     "fairness_status": "REVIEW"
 }
 
