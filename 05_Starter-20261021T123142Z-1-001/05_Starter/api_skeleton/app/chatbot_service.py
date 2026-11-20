@@ -108,6 +108,23 @@ def chat(message):
 
     cleaned_message = clean_text(message)
 
+    # Handle common greetings directly
+    greetings = {
+        "hi",
+        "hello",
+        "hey",
+        "good morning",
+        "good afternoon",
+        "good evening"
+    }
+    if cleaned_message in greetings:
+        return {
+            "intent": "greet",
+            "confidence": 1.0,
+            "reply": "Hello! Welcome to CortexHR. How can I help you with your HR-related questions today?",
+            "fallback": False
+        }
+
     # Convert message into TF-IDF features
     features = vectorizer.transform([cleaned_message])
 
