@@ -27,6 +27,16 @@ def home():
 BASE_DIR = Path(__file__).resolve().parent
 MODELS_DIR = BASE_DIR / "models"
 
+# TASK 18 - FAIRNESS AND DRIFT MONITORING
+
+PROJECT_DIR = Path(__file__).resolve().parents[2]
+
+MONITORING_SUMMARY_PATH = (
+    PROJECT_DIR
+    / "reports"
+    / "task18_monitoring_summary.json"
+)
+
 # TASK 16 - WORKFORCE FORECAST
 FORECAST_PATH = (
     Path(__file__).resolve().parents[4]
@@ -149,6 +159,39 @@ class ResumeRankIn(BaseModel):
 @app.get("/v1/health")
 def health():
     return {"status": "ok", "service": "cortexhr"}
+
+# =====================================
+# TASK 18 - MONITORING API
+# =====================================
+
+@app.get("/v1/monitoring")
+def get_monitoring_status():
+
+    if not MONITORING_SUMMARY_PATH.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="Monitoring report not found"
+        )
+
+    try:
+        with open(
+            MONITORING_SUMMARY_PATH,
+            "r",
+            encoding="utf-8"
+        ) as f:
+            monitoring_data = json.load(f)
+
+        return {
+            "service": "CortexHR",
+            "monitoring_status": "available",
+            "report": monitoring_data
+        }
+
+    except json.JSONDecodeError:
+        raise HTTPException(
+            status_code=500,
+            detail="Invalid monitoring JSON file"
+        )
 
 
 @app.post("/v1/anomaly/attendance", response_model=AnomalyOut)
