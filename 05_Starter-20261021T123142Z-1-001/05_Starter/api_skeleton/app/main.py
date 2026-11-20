@@ -257,6 +257,29 @@ def predict_attrition(row: AttritionIn):
         columns=attrition_features
     )
 
+    # Convert categorical job levels into numeric values
+    job_level_map = {
+    "L1": 1,
+    "L2": 2,
+    "L3": 3,
+    "L4": 4,
+    "L5": 5
+    }
+
+    if "job_level" in data.columns:
+        data["job_level"] = data["job_level"].replace(job_level_map)
+
+    try:
+        data["job_level"] = pd.to_numeric(
+            data["job_level"], errors="raise"
+        )
+    except (ValueError, TypeError):
+        raise HTTPException(
+            status_code=422,
+            detail="Invalid job_level. Use L1 to L5 or a numeric value."
+        )
+
+
     # Predict attrition
     prediction = int(attrition_model.predict(data)[0])
 
